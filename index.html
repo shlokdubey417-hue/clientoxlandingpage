@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Ox | Premium Funnel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0c4a6e, #172554);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 20px rgba(0, 210, 255, 0.15);
+            position: relative;
+            z-index: 10;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .container:hover {
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 30px rgba(0, 210, 255, 0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-sub);
+            font-weight: 300;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-bar.active .progress-fill {
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+        }
+
+        .step-wrapper {
+            position: relative;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            appearance: none;
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px top 50%;
+            background-size: 12px auto;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        select option {
+            background: #1e1b4b;
+            color: white;
+            padding: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .review-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .review-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .review-label {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .review-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>CLIENT OX</h1>
+            <p>We build systems that bring customers.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar active" id="pb-1"><div class="progress-fill"></div></div>
+            <div class="progress-bar" id="pb-2"><div class="progress-fill"></div></div>
+            <div class="progress-bar" id="pb-3"><div class="progress-fill"></div></div>
+        </div>
+
+        <div class="step-wrapper">
+            <!-- Step 1 -->
+            <div class="step active" id="step-1">
+                <div class="input-group">
+                    <label>What are you looking for? *</label>
+                    <select id="service" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="Landing Page / Funnel">Landing Page / Funnel</option>
+                        <option value="Website (Design + Dev)">Website (Design + Dev)</option>
+                        <option value="D2C Growth (Ads + Store)">D2C Growth (Ads + Store)</option>
+                        <option value="Complete Brand Setup">Complete Brand Setup</option>
+                    </select>
+                    <div class="error-msg" id="error-service">Please select a service to continue.</div>
+                </div>
+                <div class="input-group">
+                    <label>What's the page for? *</label>
+                    <select id="pageGoal" required>
+                        <option value="" disabled selected>Select goal</option>
+                        <option value="Lead Generation">Lead Generation</option>
+                        <option value="Sales / Conversion">Sales / Conversion</option>
+                        <option value="Brand Awareness">Brand Awareness</option>
+                        <option value="Consultation Booking">Consultation Booking</option>
+                        <option value="Webinar Registration">Webinar Registration</option>
+                    </select>
+                    <div class="error-msg" id="error-pageGoal">Please select a goal for your page.</div>
+                </div>
+                <button class="btn" onclick="nextStep(1)">Continue &rarr;</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step" id="step-2">
+                <div class="input-group">
+                    <label>Budget</label>
+                    <select id="budget" required>
+                        <option value="" disabled selected>Select budget</option>
+                        <option value="₹10k - ₹25k">₹10k - ₹25k</option>
+                        <option value="₹25k - ₹50k">₹25k - ₹50k</option>
+                        <option value="₹50k - ₹1L">₹50k - ₹1L</option>
+                    </select>
+                    <div class="error-msg" id="error-budget">Please select a budget.</div>
+                </div>
+                <div class="input-group">
+                    <label>Timeline</label>
+                    <select id="timeline" required>
+                        <option value="" disabled selected>Select timeline</option>
+                        <option value="ASAP">ASAP</option>
+                        <option value="1 Week">1 Week</option>
+                        <option value="2–4 Weeks">2–4 Weeks</option>
+                    </select>
+                    <div class="error-msg" id="error-timeline">Please select a timeline.</div>
+                </div>
+                <div class="input-group">
+                    <label>Company Name</label>
+                    <input type="text" id="company" placeholder="Enter your company name" required>
+                    <div class="error-msg" id="error-company">Please enter your company name.</div>
+                </div>
+                <div class="input-group">
+                    <label>For what purpose?</label>
+                    <input type="text" id="purpose" placeholder="E.g. Lead generation, brand awareness..." required>
+                    <div class="error-msg" id="error-purpose">Please enter the purpose.</div>
+                </div>
+                <button class="btn" onclick="nextStep(2)">Continue &rarr;</button>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step" id="step-3">
+                <div class="header" style="margin-bottom: 20px;">
+                    <h2 style="font-size: 20px; font-weight: 600;">Review</h2>
+                </div>
+                <div class="review-card">
+                    <div class="review-item">
+                        <div class="review-label">Service</div>
+                        <div class="review-value" id="review-service">-</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-label">Page Goal</div>
+                        <div class="review-value" id="review-pageGoal">-</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-label">Budget</div>
+                        <div class="review-value" id="review-budget">-</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-label">Timeline</div>
+                        <div class="review-value" id="review-timeline">-</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-label">Company</div>
+                        <div class="review-value" id="review-company">-</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-label">Purpose</div>
+                        <div class="review-value" id="review-purpose">-</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="submitForm()">Confirm & Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        const formData = {
+            service: '',
+            pageGoal: '',
+            budget: '',
+            timeline: '',
+            company: '',
+            purpose: ''
+        };
+
+        function nextStep(currentStep) {
+            let isValid = true;
+
+            // Validate Step 1
+            if (currentStep === 1) {
+                const service = document.getElementById('service').value;
+                const pageGoal = document.getElementById('pageGoal').value;
+                
+                let sValid = true;
+                if (!service) {
+                    document.getElementById('error-service').style.display = 'block';
+                    sValid = false;
+                } else {
+                    document.getElementById('error-service').style.display = 'none';
+                    formData.service = service;
+                }
+
+                if (!pageGoal) {
+                    document.getElementById('error-pageGoal').style.display = 'block';
+                    sValid = false;
+                } else {
+                    document.getElementById('error-pageGoal').style.display = 'none';
+                    formData.pageGoal = pageGoal;
+                }
+                
+                isValid = sValid;
+            }
+
+            // Validate Step 2
+            if (currentStep === 2) {
+                const budget = document.getElementById('budget').value;
+                const timeline = document.getElementById('timeline').value;
+                const company = document.getElementById('company').value.trim();
+                const purpose = document.getElementById('purpose').value.trim();
+
+                if (!budget) {
+                    document.getElementById('error-budget').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('error-budget').style.display = 'none';
+                    formData.budget = budget;
+                }
+
+                if (!timeline) {
+                    document.getElementById('error-timeline').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('error-timeline').style.display = 'none';
+                    formData.timeline = timeline;
+                }
+
+                if (!company) {
+                    document.getElementById('error-company').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('error-company').style.display = 'none';
+                    formData.company = company;
+                }
+
+                if (!purpose) {
+                    document.getElementById('error-purpose').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('error-purpose').style.display = 'none';
+                    formData.purpose = purpose;
+                }
+
+                // Populate Step 3 data if valid
+                if (isValid) {
+                    document.getElementById('review-service').textContent = formData.service;
+                    document.getElementById('review-pageGoal').textContent = formData.pageGoal;
+                    document.getElementById('review-budget').textContent = formData.budget;
+                    document.getElementById('review-timeline').textContent = formData.timeline;
+                    document.getElementById('review-company').textContent = formData.company;
+                    document.getElementById('review-purpose').textContent = formData.purpose;
+                }
+            }
+
+            // Transition if valid
+            if (isValid) {
+                const currentEl = document.getElementById(`step-${currentStep}`);
+                const nextEl = document.getElementById(`step-${currentStep + 1}`);
+                
+                // Hide current step immediately and show next step with animation
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                
+                // Update Progress bar
+                document.getElementById(`pb-${currentStep + 1}`).classList.add('active');
+            }
+        }
+
+        function submitForm() {
+            const message = `New Lead:
+Service: ${formData.service}
+Page Goal: ${formData.pageGoal}
+Budget: ${formData.budget}
+Timeline: ${formData.timeline}
+Company: ${formData.company}
+Purpose: ${formData.purpose}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            // Redirects to WhatsApp with the pre-filled message format
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+            
+            window.location.href = whatsappUrl;
+        }
+    </script>
+</body>
+</html>
